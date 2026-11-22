@@ -27,13 +27,13 @@ type Finder() =
   do
     let extensionList =
       match Environment.GetEnvironmentVariable "PATHEXT" with
-      | null -> defaultExtensions
-      | variable -> match variable.Split(';', splitOptions) with [||] -> defaultExtensions | items -> List.ofArray items
+      | Null -> defaultExtensions
+      | NonNull variable -> match variable.Split(';', splitOptions) with [||] -> defaultExtensions | items -> List.ofArray items
 
     let pathList =
       match Environment.GetEnvironmentVariable "PATH" with
-      | null -> []
-      | variable -> variable.Split(Path.PathSeparator, splitOptions) |> List.ofArray
+      | Null -> []
+      | NonNull variable -> variable.Split(Path.PathSeparator, splitOptions) |> List.ofArray
 
     extensions <- extensionList |> List.map _.ToLowerInvariant() |> List.distinct
     paths <- pathList |> List.map (fun path -> quotePattern.Replace(path, "")) |> List.distinct
