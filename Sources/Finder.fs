@@ -20,11 +20,9 @@ type Finder() =
   /// The regular expression used to remove quotation marks from a path.
   static let quotePattern = Regex @"^""|""$"
 
-  /// The split options used to process the environment variables.
-  static let splitOptions = StringSplitOptions.RemoveEmptyEntries ||| StringSplitOptions.TrimEntries
-
   // Creates a new finder.
   do
+    let splitOptions = StringSplitOptions.RemoveEmptyEntries ||| StringSplitOptions.TrimEntries
     let extensionList =
       match Environment.GetEnvironmentVariable "PATHEXT" with
       | Null -> defaultExtensions
