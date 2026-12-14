@@ -8,4 +8,4 @@ module Which =
   let which (command: string) = ResultSet(command, Finder())
 
   /// Finds the instances of the specified command in the given set of paths.
-  let whichInPaths (command: string) (paths: string seq) = ResultSet(command, Finder(Paths = Seq.toList paths))
+  let whichInPaths (paths: string seq) (command: string) = ResultSet(command, Finder(Paths = Seq.toList paths))
