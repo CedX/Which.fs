@@ -88,6 +88,6 @@ A list of strings specifying the system paths from which the given command will 
 Defaults to the list of directories provided by the `PATH` environment variable.
 
 ```fsharp
-let finder = Finder(Paths = ["/usr/local/bin", "/usr/bin"])
+let finder = Finder(Paths = ["/usr/local/bin"; "/usr/bin"])
 ResultSet("foobar", finder).All |> Array.iter printn
 ```
